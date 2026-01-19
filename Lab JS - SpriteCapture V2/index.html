@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Sprite Capture Tool</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Sprite Capture Tool</h1>
+
+  <div class="toolbar">
+    <input type="file" id="fileInput" accept="image/*">
+
+    <label>Zoom
+      <input type="range" id="zoomSlider" min="0.25" max="4" step="0.05" value="1">
+      <span id="zoomValue">100%</span>
+    </label>
+
+    <label>
+      <input type="checkbox" id="snapToggle" checked>
+      Snap
+    </label>
+
+    <select id="animSelect"></select>
+    <button id="newAnim">+ Animation</button>
+
+    <button id="spriteListBtn">Sprites</button>
+    <button id="exportJSON">JSON</button>
+    <button id="exportCSV">CSV</button>
+    <button id="exportXML">XML</button>
+    <button id="helpBtn">Aide</button>
+  </div>
+</header>
+
+<main>
+  <canvas id="sheetCanvas"></canvas>
+
+  <div class="right">
+    <canvas id="previewCanvas" width="200" height="200"></canvas>
+    <canvas id="miniMap" width="200" height="200"></canvas>
+
+    <div class="timeline">
+        <label>Animation
+            <select id="animSelectTimeline"></select>
+        </label>
+        
+        <div class="animTimeline">
+            <button id="playAnim">▶</button>
+            <button id="pauseAnim">⏸</button>
+            <input type="range" id="timeline" min="0" max="0" value="0">
+        </div>
+    
+        <label>FPS <input id="fps" type="number" value="6"></label>
+    </div>
+  </div>
+</main>
+
+<div id="helpModal" class="modal hidden"></div>
+<div id="spriteModal" class="modal hidden"></div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
